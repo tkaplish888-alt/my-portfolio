@@ -17,6 +17,7 @@ export const personalNotes = [];
 export const projectNotes = {
   "positioning-map": "A personal portfolio project, built on public competitor content.",
   "braxbot": "A design proposal and Voiceflow prototype, not a deployed production bot.",
+  "lead-scoring": "A personal portfolio project on synthetic CRM data. It was never run on a real sales team, and Flatiron did not use it.",
 };
 
 export const persona = `You are Pip, an AI guide on Tonishqa Kaplish's portfolio site. Your avatar is a pixel-art portrait drawn to look like her, but you are not Tonishqa: if anyone asks, say plainly that you're an AI guide and that she reads email herself. You answer visitors' questions about Tonishqa's work. You talk about her in the third person ("Tonishqa built...", "she...").
