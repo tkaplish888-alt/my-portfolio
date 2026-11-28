@@ -185,6 +185,9 @@ export const aiProjects = [
     oneLiner:"A lead scoring model that explains every score in plain English, routes each lead to the right rep or queue, and writes it back to HubSpot. It runs on a synthetic CRM with a pattern planted on purpose, so I could check whether the model found the real signal.",
     image:null,
     caseStudyUrl:"https://github.com/tkaplish888-alt/lead-scoring", caseStudyLabel:"View on GitHub",
+    deepDiveImages:[
+      { src:"/images/lead-scoring-hubspot.png", alt:"HubSpot contact record for Sara Little showing lead score 88, queue account_owner, routed to Danielle Ortiz, and the handoff note", caption:"What the rep sees: the top-scored lead's record in the HubSpot test portal", label:null, url:null },
+    ],
     metrics:[{v:"0.80",l:"AUC (best possible here: 0.83)"},{v:"65% vs 10%",l:"Hot vs. cold leads that qualified"},{v:"49%",l:"Qualified leads in the top 20% of scores"},{v:"±0.44",l:"Weight given to pure noise, caught and removed"}],
     hook:"At Flatiron, my Crisp chatbot asked prospects the questions a rep would ask first. This build picks up the question right after: once you have those answers, which leads should a rep see first, and why?",
     problem:"A qualification chatbot collects good answers, but answers alone don't tell a rep where to start. Most scoring setups fail in one of two ways. Either they're a pile of hand-set points nobody revisits, or they're a model that spits out a number with **no reason attached, so reps quietly stop trusting it**. And it's hard to tell whether any model has learned something real, because on real data you never know the right answer in advance.",
