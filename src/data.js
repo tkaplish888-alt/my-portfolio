@@ -157,8 +157,8 @@ export const aiProjects = [
     tags:["Attribution","Machine Learning","AI Agents","Predictive Analytics","Automation"],
     oneLiner:"Estimates how many sales started with an AI assistant but got credited to Google or direct, and gives that estimate to an AI agent that sets ad budgets. Tested on synthetic data, including where it breaks.",
     image:null,
-    caseStudyUrl:"https://github.com/tkaplish888-alt/spend-agent", caseStudyLabel:"View on GitHub",
-    secondaryUrl:"https://ad-spend-agent.vercel.app", secondaryLabel:"Open the demo",
+    caseStudyUrl:"https://github.com/tkaplish888-alt/prologue", caseStudyLabel:"View on GitHub",
+    secondaryUrl:"https://tryprologue.vercel.app", secondaryLabel:"Open the demo",
     deepDiveImages:[
       { src:"/images/prologue-model-vs-survey.png", alt:"Bar chart of AI-started sign-ups counted by each method, averaged over 20 test companies: the survey alone 810, the classifier 1,640, ground truth 1,790", caption:"The headline test, and the condition it depends on", label:null, url:null },
     ],
