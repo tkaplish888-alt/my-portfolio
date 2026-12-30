@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowDown, FileAudio, Globe, MessagesSquare, Database } from "lucide-react";
+import { ArrowRight, ArrowDown, FileAudio, Globe, MessagesSquare, Database, ClipboardList } from "lucide-react";
 import { Metric } from "./ui.jsx";
 import Pip from "./Pip.jsx";
 
@@ -25,6 +25,11 @@ const RUNS = [
     input: "CRM notes and deals", icon: Database, system: "Agentic CRM layer", id: "agentic-crm",
     out: "The deals that went quiet, who owns them, and a drafted next step for a person to approve.",
     metrics: [["112", "stale deals found"], ["$3.68M", "in quiet pipeline"], ["2", "tool calls, vs 7"]],
+  },
+  {
+    input: "Attribution data", icon: ClipboardList, system: "Prologue", id: "prologue",
+    out: "An estimate of the sign-ups that started with AI but got credited elsewhere. Averages from 20 synthetic companies, where the true count is known.",
+    metrics: [["1,640", "Prologue's estimate"], ["1,790", "true count"], ["810", "survey alone"]],
   },
 ];
 
