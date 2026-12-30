@@ -152,6 +152,24 @@ export const projects = [
    ═══════════════════════════════════════════════ */
 export const aiProjects = [
   {
+    id:"prologue", teaser:"Estimates how many sales started with an AI assistant but got credited to Google, then helps an AI agent set ad budgets. Tested on synthetic data, including where it breaks.",
+    title:"Prologue: Attribution for the AI Era",
+    tags:["Attribution","Machine Learning","AI Agents","Predictive Analytics","Automation"],
+    oneLiner:"Estimates how many sales started with an AI assistant but got credited to Google or direct, and gives that estimate to an AI agent that sets ad budgets. Tested on synthetic data, including where it breaks.",
+    image:null,
+    caseStudyUrl:"https://github.com/tkaplish888-alt/spend-agent", caseStudyLabel:"View on GitHub",
+    secondaryUrl:"https://ad-spend-agent.vercel.app", secondaryLabel:"Open the demo",
+    deepDiveImages:[
+      { src:"/images/prologue-model-vs-survey.png", alt:"Bar chart of AI-started sign-ups counted by each method, averaged over 20 test companies: the survey alone 810, the classifier 1,640, ground truth 1,790", caption:"The headline test, and the condition it depends on", label:null, url:null },
+    ],
+    metrics:[{v:"1,640 vs 810",l:"AI-started sign-ups counted, model vs. survey (truth: 1,790)"},{v:"20 of 20",l:"Test companies where the model beat the survey"},{v:"39 vs 26",l:"Of 40 cost spikes caught, model vs. survey, when AI buyers skip it"},{v:"500+",l:"Survey answers needed before it will give an estimate"}],
+    hook:"My AEO dashboard asks whether AI recommends you. Prologue asks what happens next: when that recommendation turns into a sale, does AI get any credit?",
+    problem:"Someone asks ChatGPT what to buy, then searches the brand on Google and signs up. **Last-touch attribution credits Google. AI gets nothing**, because the conversation left no click to track. First-touch and multi-touch models miss it for the same reason. That matters because budget follows credit: Google's reported CPA (ad spend divided by sales) looks lower than it really is, and nobody asks what started the demand. The usual fix is a survey that asks \"How did you hear about us?\", but many people skip it, and plenty of those who answer just say \"Google.\"",
+    research:"A real company never learns where every sale started, so it can't check an estimate like this one. That's why I built on **synthetic data, where the true source of every sale is known** and kept hidden from the model. I also set a bar that was hard to beat: not the plain survey, but the survey **with a follow-up question** (\"Did an AI tool help you find us?\") for anyone who said Google. My first model lost to it. The reason was in the training labels: buyers who said \"Google\" and then \"yes, AI helped\" were still being counted as Google.",
+    solution:"Two systems, tested separately because they fail in different ways. (1) **A classifier.** Logistic regression learns how buyers who name AI behave on the site, then scores the ones who skipped the survey. I chose it over gradient boosting because it held up better on people it hadn't seen (0.76 AUC against 0.73). (2) **A correction for silence.** People who skip a survey can differ from people who answer it, so label shift correction re-estimates the AI share among them. It was the biggest single gain. (3) **Permission to say \"I can't answer.\"** With fewer than 500 survey answers, a range wider than 15 points, or a total below the survey's, it gives no estimate. (4) **A budget agent.** Every week, a Claude agent reviews each channel in a demo shop with the estimate in hand, moves or keeps the budget, and explains why.",
+    results:"Across 20 test companies, the model counted **1,640 AI-started sign-ups on average, against 810 for the survey and a true 1,790**. That's the best case, where AI buyers often skip the survey but behave differently on the site. When the ones who skip browse like everyone else, **the model does worse than the survey**, which is why it checks itself against the survey before answering. The agent taught me more. Handing it the overall estimate **changed nothing**: 182 of 189 checks passed with it, 184 without. Turning the estimate into an alert on Google's real cost did help. The agent went from trimming an overpriced Google budget in **0 of 6 accounts to 6 of 6**. A survey-only alert did just as well there, so the model earns its place only when AI buyers skip the survey more than others do. **What it doesn't do:** label individual buyers, cover podcasts or word of mouth, or measure incrementality. It hasn't been tested on a real company's data yet. **Built with:** Python, scikit-learn, Claude API, GitHub Actions, Vercel."
+  },
+  {
     id:"aeo-dashboard", teaser:"Measures how often ChatGPT, Perplexity and Gemini mention Flatiron, and whether they actually recommend it.",
     title:"AEO/GEO Visibility Dashboard",
     tags:["AI","Analytics","Data Viz","Automation"],
@@ -406,6 +424,7 @@ export const archivedProjects = [
    how Tonishqa thinks. Small tweaks and features stay out.
    ═══════════════════════════════════════════════ */
 export const changelog = [
+  { date:"Dec 2026", title:"Who gets the credit?", note:"Added Prologue, which estimates how many sales started with an AI assistant but were credited to Google." },
   { date:"Oct 2026", title:"V2", note:"A full redesign, and Pip joins as an AI guide that answers questions about the work." },
   { date:"Oct 7, 2026", title:"Readable by AI crawlers", note:"Most AI crawlers never run JavaScript, so they were seeing a blank page. Now every page ships as plain HTML, plus llms.txt." },
   { date:"Sep 24, 2026", title:"Measuring AI answers", note:"Started tracking whether answer engines recommend Flatiron, not just whether they mention it." },
